@@ -19,6 +19,7 @@
 #include "camera_adjust.h"
 #include "stereo_camera.h"
 #include "controller_math.h"
+#include "../../shared/controller_actions.h"
 #include "grab_math.h"
 #include "contact_math.h"
 #include "hud_math.h"
@@ -63,6 +64,7 @@ bool InitVR() {
  vr::EVRInitError e=vr::VRInitError_None;systemVR=vr::VR_Init(&e,vr::VRApplication_Scene);
  if(e!=vr::VRInitError_None||!systemVR){Log(std::string("OpenVR init failed: ")+vr::VR_GetVRInitErrorAsEnglishDescription(e));return false;}
  compositor=vr::VRCompositor();if(!compositor){Log("OpenVR compositor unavailable; retrying");vr::VR_Shutdown();systemVR=nullptr;return false;}
+ ActionControllers::Init(self,systemVR,Log);
  compositor->SetTrackingSpace(vr::TrackingUniverseStanding);Log("OpenVR initialized; experimental stereo enabled");return true;
 }
 #include "controller_bridge.h"
@@ -76,12 +78,12 @@ void CheckVRRecenter() {
    centerSet=false;Log("SteamVR tracking-origin reset received: "+std::to_string(event.eventType));
   }
  }
- // Legacy OpenVR maps joystick clicks to the axis-0 (touchpad) press bit.
+ // All controller layouts expose stick/pad recenter clicks through normalized axis 0.
  const auto mask=vr::ButtonMaskFromId(vr::k_EButton_SteamVR_Touchpad);
  auto pressed=[&](vr::ETrackedControllerRole role){
   auto index=systemVR->GetTrackedDeviceIndexForControllerRole(role);
   vr::VRControllerState_t state{};
-  return index!=vr::k_unTrackedDeviceIndexInvalid&&systemVR->GetControllerState(index,&state,sizeof(state))&&(state.ulButtonPressed&mask)!=0;
+  return index!=vr::k_unTrackedDeviceIndexInvalid&&ActionControllers::Read(index,&state,sizeof(state))&&(state.ulButtonPressed&mask)!=0;
  };
  bool held=pressed(vr::TrackedControllerRole_LeftHand)&&pressed(vr::TrackedControllerRole_RightHand);
  static ULONGLONG holdStart=0;static bool latched=false;
@@ -148,6 +150,7 @@ BOOL WINAPI SwapHook(HDC dc){
  Phase("swap: controller/menu update");
  if(!enabled&&systemVR){GamePointer::Release();GamePointer::HidePanel();HUDMath::interactive=false;}
  if(enabled&&glReady&&systemVR){
+  ActionControllers::UpdatePresent(systemVR);
   VRMenu::gameWindow=WindowFromDC(dc);std::array<vr::TrackedDevicePose_t,vr::k_unMaxTrackedDeviceCount> poses{};
   if(InlineHUD::pending)compositor->GetLastPoses(poses.data(),unsigned(poses.size()),nullptr,0);else compositor->WaitGetPoses(poses.data(),unsigned(poses.size()),nullptr,0);
   if(poses[vr::k_unTrackedDeviceIndex_Hmd].bPoseIsValid){auto head=Stereo::Pose(poses[vr::k_unTrackedDeviceIndex_Hmd].mDeviceToAbsoluteTracking);ControllerBridge::Sample(poses,centerInverse,centerSerial);VRMenu::Update(poses,head);GamePointer::Update(poses,head,VRMenu::gameWindow);}else{GamePointer::Release();GamePointer::HidePanel();}
@@ -181,13 +184,14 @@ void Hook(void* renderer,void* target,void* scene,Stereo::Camera* camera) {
  static bool reportedReady=false;
  const bool firstReady=!reportedReady&&valid&&wglGetCurrentContext()!=nullptr;
  if(firstReady)reportedReady=true;
- if(frames==1||frames==120||firstReady){
-  Log("Render callback "+std::to_string(frames)+" cameraValid="+std::to_string(valid)+" OpenGLContext="+std::to_string(wglGetCurrentContext()!=nullptr));
+ if(frames==1||frames==120||firstReady||frames%600==0){
+  Log("Render callback "+std::to_string(frames)+" cameraValid="+std::to_string(valid)+" OpenGLContext="+std::to_string(wglGetCurrentContext()!=nullptr)+" VRInitialized="+std::to_string(systemVR&&compositor));
   if(valid)Log("Camera near="+std::to_string(camera->nearClip)+" far="+std::to_string(camera->farClip));
  }
  if(!enabled.load()||!valid||!wglGetCurrentContext()){original(renderer,target,scene,camera);return;}
  if(!glReady){glewExperimental=GL_TRUE;auto e=glewInit();glReady=e==GLEW_OK&&GLEW_VERSION_3_0;if(!glReady){Log("Required OpenGL framebuffer API unavailable");enabled=false;original(renderer,target,scene,camera);return;}}
  if(!InitVR()){original(renderer,target,scene,camera);return;}
+ ActionControllers::Update(systemVR,frames);
  // Map geometry and its later Lua markers share the native camera. Applying
  // a headset camera here separates map markers from their native positions.
  bool tabletMenu=HUDMath::interactive&&TabletUI::Active()&&ControllerBridge::Accessories::page>0;
@@ -234,7 +238,7 @@ void Hook(void* renderer,void* target,void* scene,Stereo::Camera* camera) {
 DWORD WINAPI Start(void*) {
  wchar_t path[MAX_PATH]{};GetModuleFileNameW(self,path,MAX_PATH);logFile.open(std::filesystem::path(path).parent_path()/"SledgePort21.log",std::ios::trunc);
  HANDLE logger=CreateThread(nullptr,0,LogWorker,nullptr,0,nullptr);if(logger)CloseHandle(logger);
- Log("Sledge VR r7.23: standalone hYve gun pack and restricted hands/guns selection; Steam build 26320217");
+ Log("Teardown VR 2.0.1 / Sledge VR r7.23: standalone hYve gun pack and restricted hands/guns selection; Steam build 26320217 PID="+std::to_string(GetCurrentProcessId()));
  auto base=reinterpret_cast<std::uint8_t*>(GetModuleHandleW(nullptr));auto dos=reinterpret_cast<IMAGE_DOS_HEADER*>(base);auto nt=reinterpret_cast<IMAGE_NT_HEADERS64*>(base+dos->e_lfanew);
  if(!CurrentBuild::Matches(base,nt->OptionalHeader.SizeOfImage)){Log("REFUSED: executable differs from supported Steam build 26320217. No hooks installed.");return 1;}
  // The one-click launcher injects before GL initialization. Wait on this

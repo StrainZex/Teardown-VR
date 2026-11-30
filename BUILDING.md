@@ -1,6 +1,6 @@
 # Teardown VR
 
-Source for the experimental Sledge-based Teardown VR bridge, revision **r7.34**.
+Source for the experimental Sledge-based Teardown VR bridge, release **2.0.1** (based on r7.34).
 This is the source used for the current VR adaptation and the retained compatibility
 runtimes, not a recovered archive of the original Sledge 1.0 source. It is an
 unofficial Windows x64, single-player mod using OpenGL and SteamVR/OpenVR.
@@ -21,7 +21,7 @@ Build.cmd --package
 ```
 
 The first builds the current runtime. `--all` also builds the two retained game
-versions. `--package` builds all three and creates `dist/Teardown VR.zip`, including
+versions. `--package` builds all three and creates `dist/Teardown.VR.2.0.1.zip`, including
 the portable installer, launchers, accessories, gun pack, checksums and credits.
 Extract that release ZIP and follow its `README.txt` to install and launch.
 Building the source does not install anything or change your game.

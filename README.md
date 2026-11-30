@@ -1,10 +1,12 @@
-# Teardown VR 2.0
+# Teardown VR 2.0.1
 
 A community VR mod for Teardown, built on Nahu's original work and continued with AI-assisted development. I've wanted to bring this project back for years, and now it's available for everyone to enjoy for free.
 
-**[Download Teardown VR 2.0 — r7.34](https://github.com/StrainZex/Teardown-VR/releases/tag/v2.0-r7.34)**
+**[Download Teardown VR 2.0.1](https://github.com/StrainZex/Teardown-VR/releases/tag/v2.0.1)**
 
-Choose **Teardown.VR.zip** to install and play, or **Teardown.VR.Source.zip** for the original source archive. The source is also available to browse in this repository. See [BUILDING.md](BUILDING.md) for build instructions. Both downloads are free.
+The [original Teardown VR 2.0 release](https://github.com/StrainZex/Teardown-VR/releases/tag/v2.0-r7.34) remains available with its original downloads. See [what changed in 2.0.1](CHANGELOG.md).
+
+Choose **Teardown.VR.2.0.1.zip** to install and play, or **Teardown.VR.2.0.1.Source.zip** for the matching 2.0.1 source archive. The source is also available to browse in this repository. See [BUILDING.md](BUILDING.md) for build instructions. Both downloads are free.
 
 [The story](#the-story-behind-the-mod) · [Headset testing](#headset-and-controller-testing) · [Installation](#installation) · [Performance](#performance-settings) · [How to play](#how-to-play) · [Controls](#controls) · [Uninstall](#uninstall) · [Feedback](#feedback-and-community) · [Credits](#credits)
 
@@ -54,11 +56,27 @@ It's been a long time coming. Welcome to **Teardown VR 2.0**—I hope you enjoy 
 
 If you're using a different headset or controllers, please let me know whether the mod works and whether the controls behave as expected. Include the headset and controllers you're using, along with anything that doesn't work, so we can get a better idea of which setups work and which need attention.
 
+## Connection methods and testing status
+
+**SteamVR is required for every route below.** The mod uses OpenVR, not a native OpenXR renderer. Changing your system's OpenXR runtime does not make this an OpenXR-only mod.
+
+| Connection | Setup for 2.0.1 | Hardware validation |
+| --- | --- | --- |
+| Virtual Desktop | Connect to the PC and make the headset available to SteamVR. | Earlier 2.0 testing used Quest 3S; 2.0.1 needs a fresh session. |
+| Steam Link | Connect the headset through Steam Link and leave its SteamVR session running. | Not tested for 2.0.1. |
+| Quest Link / Air Link | Connect through the Meta PC software, then start SteamVR. | Not tested for 2.0.1. |
+| Rift / Rift S with Touch | Connect through the Oculus/Meta PC software, then start SteamVR. | Not tested for 2.0.1. |
+| Vive / Valve Index | Connect the headset and controllers through SteamVR normally. | Not tested for 2.0.1. |
+| Other PC VR headsets | The headset must be usable in SteamVR; a custom controller binding may be needed. | No blanket compatibility guarantee. |
+| OpenXR-only / standalone headset mode | No native backend in this release. Use a supported PC connection that exposes the headset to SteamVR. | Unsupported as a direct runtime. |
+
+The new launcher keeps SteamVR running instead of closing it. It can use an already-running Teardown session or start the game. This addresses a startup behavior that could disconnect streaming sessions; it is not proof that every connection method works on every headset.
+
 ## Installation
 
 You'll need a Windows x64 PC, your own Steam copy of Teardown, SteamVR, a connected PC VR headset, and the Microsoft Visual C++ x64 runtime. This package is for single-player use. Headset testing is limited to the Quest 3S, as explained above.
 
-1. Download **Teardown.VR.zip** from the [release page](https://github.com/StrainZex/Teardown-VR/releases/tag/v2.0-r7.34) and save it wherever you'd like, such as your desktop or a folder of your choice.
+1. Download **Teardown.VR.2.0.1.zip** from the [2.0.1 release page](https://github.com/StrainZex/Teardown-VR/releases/tag/v2.0.1) and save it wherever you'd like, such as your desktop or a folder of your choice.
 2. Extract the entire ZIP file, then open the **Teardown VR** folder. Don't run the installer from inside the ZIP.
 3. Launch and close Teardown once, then make sure it is closed before installing.
 4. Double-click **`Install-VR.cmd`**. It finds Teardown through your Steam libraries and installs the VR mod files.
@@ -72,6 +90,10 @@ The package checks the game executable and scripts it supports. If a later Teard
 The VR package includes an adapted hYve gun pack. To use it, turn on **hYve gun pack** in the VR settings; it is off by default.
 
 You can also download the original **[hYve mYnd \[TEST\]](https://steamcommunity.com/sharedfiles/filedetails/?id=2667255756)** from the **Teardown Steam Workshop** if you'd like. Credit for the original weapon assets and behavior goes to **MythRillin / SnakeyWakey**; see the included [gun-pack credits](mods/sledge-vr-hyve/CREDITS.txt).
+
+### Updating from 2.0
+
+Close Teardown, extract **2.0.1 into a new folder**, and run its `Install-VR.cmd`. Use the new folder's `Enable-VR.cmd` afterward. Do not mix old and new runtime files. Keep the original ZIP if you want to return to 2.0. The update retains the existing game-build checks and does not add support for unknown Teardown updates.
 
 ## Performance settings
 
@@ -90,7 +112,7 @@ Before you start playing:
 3. Choose your mods and load a map in Teardown. Keep the game window selected for controller input.
 4. Wait for the launcher to detect the loaded OpenGL scene and enable VR.
 
-The launcher can start Teardown first, then start SteamVR when the map is ready. If Teardown is already running, it uses that session. You can still load a map yourself first and then run `Enable-VR.cmd`.
+The launcher preserves an existing SteamVR session, including streaming connections. If SteamVR is not running, it starts it when the game scene is ready. If Teardown is already running, it uses that session. You can also load a map first, connect your headset, and then run `Enable-VR.cmd`.
 
 See the [full controls guide](#controls) below for movement, tools, grabbing, menus, vehicles, the tablet, holsters, and the hYve gun pack. Run **`Disable-VR.cmd`** to turn VR off for the current session.
 
@@ -98,11 +120,72 @@ There may be a brief pause while VR starts. Freezing and performance issues are 
 
 ## Controls
 
-**Current build: r7.34**
+**Controls for Teardown VR 2.0.1**
 
-These controls are for **Quest controllers through Virtual Desktop and SteamVR**. Testing has been limited to the Quest 3S headset.
+2.0.1 adds SteamVR action bindings for **Oculus/Meta Touch**, **Valve Index (Knuckles)**, and **HTC Vive wands**. These layouts have automated coverage but have not been verified on those devices in 2.0.1. The earlier hardware test was Quest 3S with Virtual Desktop.
 
-Older compatibility builds may have different controls.
+### Oculus / Meta Touch controllers
+
+For Quest-family Touch controllers and Rift/Rift S Touch when exposed to SteamVR:
+
+| Action | Control |
+| --- | --- |
+| Walk / strafe | Left thumbstick |
+| Smooth turn / select tools | Right thumbstick left-right / up-down |
+| Sprint / crouch | Hold left / right thumbstick click |
+| Jump | Right A |
+| Interact, reload, or back | Left X, depending on context |
+| Flashlight | Left Y |
+| VR settings / pause / map | Right B: tap / double-tap / hold |
+| Primary / secondary tool action | Right / left trigger |
+| Grab / support / holster | Corresponding hand's grip |
+| Recenter | Hold both thumbstick clicks for 1.5 seconds, or press keyboard F8 |
+
+### Valve Index / Knuckles controllers
+
+Index has A and B on both hands. **Left A replaces X; left B replaces Y.**
+
+| Action | Control |
+| --- | --- |
+| Walk / strafe | Left thumbstick |
+| Smooth turn / select tools | Right thumbstick left-right / up-down |
+| Sprint / crouch | Hold left / right thumbstick click |
+| Jump | Right A |
+| Interact, reload, or back | Left A, depending on context |
+| Flashlight | Left B |
+| VR settings / pause / map | Right B: tap / double-tap / hold |
+| Primary / secondary tool action | Right / left trigger |
+| Grab / support / holster | Squeeze the corresponding hand's grip |
+| Recenter | Hold both thumbstick clicks for 1.5 seconds, or press keyboard F8 |
+
+### HTC Vive wand controllers
+
+Wands have fewer face buttons, so their touchpads use separate touch and click controls. The SteamVR system button stays reserved for SteamVR.
+
+| Action | Control |
+| --- | --- |
+| Walk / strafe | Touch left touchpad in the desired direction |
+| Smooth turn / select tools | Touch right touchpad left-right / up-down |
+| Sprint / crouch | Hold a center/lower touchpad click on left / right wand |
+| Jump | Click upper region of right touchpad |
+| Interact, reload, or back | Click upper region of left touchpad; hold for vehicle entry |
+| Flashlight | Left menu button |
+| VR settings / pause / map | Right menu button: tap / double-tap / hold |
+| Primary / secondary tool action | Right / left trigger |
+| Grab / support / holster | Corresponding hand's grip button |
+| Recenter | Hold both center/lower touchpad clicks for 1.5 seconds, or press keyboard F8 |
+
+An upper-region click suppresses that pad's movement/scroll input while held. Its role stays fixed until release, even if your thumb moves. For the detailed guide below, **X = left upper-pad click, A = right upper-pad click, Y = left menu, B = right menu, and stick = touchpad**. Use a center/lower click when the guide calls for a stick click.
+
+### Custom bindings and other controllers
+
+With VR running, open SteamVR's controller bindings for the running Teardown VR application and edit its actions. The default bindings are included in the package's `input` folder. Other tracked controllers may be mapped there if they expose enough usable inputs; they are not automatically verified by this release. Untracked remotes, hand tracking, and standalone Quest play are not substitutes for two supported PC VR controllers.
+
+### Detailed actions shared by these layouts
+
+The following sections use the Touch button names. Apply the equivalent controls in your controller's table above. Trigger, grip, menu, tablet, vehicle, and recenter actions use the same normalized input throughout the mod.
+
+The retained older Teardown runtimes receive the shared controller input layer, but retain their older gameplay feature sets. Not every feature below exists in every retained runtime.
 
 ### Movement and tools
 
@@ -283,4 +366,4 @@ I'm not an experienced developer, so I can't promise a fix for every issue or an
 
 See [BUILDING.md](BUILDING.md) for the original source documentation and build commands, [VALIDATION.md](VALIDATION.md) for the supplied validation record, and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party notices. The validation record describes checks performed before this upload, not new tests run during publication.
 
-`SOURCE_MANIFEST.json` describes the original source ZIP. Its original `README.md` is preserved here as `BUILDING.md`; this repository uses a separate player-facing README.
+`SOURCE_MANIFEST.json` records the files included in the 2.0.1 source package. `BUILDING.md` contains the developer build guide; this README is the player guide.

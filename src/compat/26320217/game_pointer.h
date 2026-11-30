@@ -40,11 +40,11 @@ void Update(const std::array<vr::TrackedDevicePose_t,vr::k_unMaxTrackedDeviceCou
 
  if(!anchored){placement=Stereo::Upright(head)*glm::translate(glm::mat4(1),glm::vec3(0,0,-2));auto transform=Matrix34(placement);vr::VROverlay()->SetOverlayTransformAbsolute(panel,vr::TrackingUniverseStanding,&transform);anchored=true;}
  auto leftId=systemVR->GetTrackedDeviceIndexForControllerRole(vr::TrackedControllerRole_LeftHand);vr::VRControllerState_t left{};
- bool leftValid=leftId<poses.size()&&systemVR->GetControllerState(leftId,&left,sizeof(left));bool x=leftValid&&(left.ulButtonPressed&vr::ButtonMaskFromId(vr::k_EButton_A));
+ bool leftValid=leftId<poses.size()&&ActionControllers::Read(leftId,&left,sizeof(left));bool x=leftValid&&(left.ulButtonPressed&vr::ButtonMaskFromId(vr::k_EButton_A));
  if(!wasActive)xHeld=x; // The press that opened the computer must not close it.
  if(x&&!xHeld&&!home){INPUT keys[2]{};keys[0].type=keys[1].type=INPUT_KEYBOARD;keys[0].ki.wVk=keys[1].ki.wVk=tablet&&ControllerBridge::Accessories::page==1?VK_TAB:(computer?'E':VK_ESCAPE);keys[1].ki.dwFlags=KEYEVENTF_KEYUP;SendInput(2,keys,sizeof(INPUT));manual=false;if(tablet)ControllerBridge::Accessories::page=0;}xHeld=x;
  int pointerHand=tablet?1-ControllerBridge::Accessories::tabletHand.load():1;int id=systemVR->GetTrackedDeviceIndexForControllerRole(pointerHand?vr::TrackedControllerRole_RightHand:vr::TrackedControllerRole_LeftHand);vr::VRControllerState_t state{};
- if(id<0||id>=int(poses.size())||!poses[id].bPoseIsValid||!systemVR->GetControllerState(id,&state,sizeof(state))){Release();return;}
+ if(id<0||id>=int(poses.size())||!poses[id].bPoseIsValid||!ActionControllers::Read(id,&state,sizeof(state))){Release();return;}
  auto hand=Stereo::Pose(poses[id].mDeviceToAbsoluteTracking);
  bool pressed=state.rAxis[1].x>.55f;
  if(!wasActive)triggerHeld=pressed;

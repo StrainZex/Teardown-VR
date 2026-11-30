@@ -319,7 +319,7 @@ void Sample(const std::array<vr::TrackedDevicePose_t,vr::k_unMaxTrackedDeviceCou
  for(int hand=0;hand<2;hand++){
   auto role=hand?vr::TrackedControllerRole_RightHand:vr::TrackedControllerRole_LeftHand;
   auto index=systemVR->GetTrackedDeviceIndexForControllerRole(role);devices[hand]=index;
-  s.valid[hand]=index<poses.size()&&poses[index].bDeviceIsConnected&&poses[index].bPoseIsValid&&systemVR->GetControllerState(index,&state[hand],sizeof(state[hand]));
+  s.valid[hand]=index<poses.size()&&poses[index].bDeviceIsConnected&&poses[index].bPoseIsValid&&ActionControllers::Read(index,&state[hand],sizeof(state[hand]));
   if(s.valid[hand])s.hand[hand]=center*Stereo::Pose(poses[index].mDeviceToAbsoluteTracking);
  }
  s.input=(s.valid[0]||s.valid[1])&&systemVR->IsInputAvailable();if(s.input)s.buttons=Controllers::Map(state[0],state[1]);

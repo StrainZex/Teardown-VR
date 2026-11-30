@@ -1,0 +1,114 @@
+{
+  "action_sets": [
+    {
+      "name": "/actions/teardown",
+      "usage": "single"
+    }
+  ],
+  "actions": [
+    {
+      "name": "/actions/teardown/in/left_axis",
+      "type": "vector2",
+      "requirement": "suggested"
+    },
+    {
+      "name": "/actions/teardown/in/left_trigger",
+      "type": "vector1",
+      "requirement": "suggested"
+    },
+    {
+      "name": "/actions/teardown/in/left_grip",
+      "type": "boolean",
+      "requirement": "suggested"
+    },
+    {
+      "name": "/actions/teardown/in/left_primary",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/teardown/in/left_secondary",
+      "type": "boolean",
+      "requirement": "suggested"
+    },
+    {
+      "name": "/actions/teardown/in/left_axis_click",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/teardown/in/left_pad_click",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/teardown/in/right_axis",
+      "type": "vector2",
+      "requirement": "suggested"
+    },
+    {
+      "name": "/actions/teardown/in/right_trigger",
+      "type": "vector1",
+      "requirement": "suggested"
+    },
+    {
+      "name": "/actions/teardown/in/right_grip",
+      "type": "boolean",
+      "requirement": "suggested"
+    },
+    {
+      "name": "/actions/teardown/in/right_primary",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/teardown/in/right_secondary",
+      "type": "boolean",
+      "requirement": "suggested"
+    },
+    {
+      "name": "/actions/teardown/in/right_axis_click",
+      "type": "boolean",
+      "requirement": "optional"
+    },
+    {
+      "name": "/actions/teardown/in/right_pad_click",
+      "type": "boolean",
+      "requirement": "optional"
+    }
+  ],
+  "default_bindings": [
+    {
+      "controller_type": "oculus_touch",
+      "binding_url": "bindings_oculus_touch.json"
+    },
+    {
+      "controller_type": "knuckles",
+      "binding_url": "bindings_knuckles.json"
+    },
+    {
+      "controller_type": "vive_controller",
+      "binding_url": "bindings_vive_controller.json"
+    }
+  ],
+  "localization": [
+    {
+      "language_tag": "en_us",
+      "/actions/teardown": "Teardown VR controls",
+      "/actions/teardown/in/left_axis": "Left Move / turn / scroll",
+      "/actions/teardown/in/left_trigger": "Left Trigger / fire / pointer",
+      "/actions/teardown/in/left_grip": "Left Grip / grab / support",
+      "/actions/teardown/in/left_primary": "Left Primary face button: left interact/reload/back, right jump/brake",
+      "/actions/teardown/in/left_secondary": "Left Secondary face button: left flashlight, right VR menu/map/pause",
+      "/actions/teardown/in/left_axis_click": "Left Stick click: left sprint, right crouch; both recenter",
+      "/actions/teardown/in/left_pad_click": "Left Vive pad click: upper primary, center/lower stick click",
+      "/actions/teardown/in/right_axis": "Right Move / turn / scroll",
+      "/actions/teardown/in/right_trigger": "Right Trigger / fire / pointer",
+      "/actions/teardown/in/right_grip": "Right Grip / grab / support",
+      "/actions/teardown/in/right_primary": "Right Primary face button: left interact/reload/back, right jump/brake",
+      "/actions/teardown/in/right_secondary": "Right Secondary face button: left flashlight, right VR menu/map/pause",
+      "/actions/teardown/in/right_axis_click": "Right Stick click: left sprint, right crouch; both recenter",
+      "/actions/teardown/in/right_pad_click": "Right Vive pad click: upper primary, center/lower stick click"
+    }
+  ]
+}

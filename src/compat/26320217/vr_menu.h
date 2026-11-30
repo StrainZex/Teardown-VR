@@ -86,7 +86,7 @@ bool Hit(vr::VROverlayHandle_t overlay,const glm::mat4& hand,vr::VROverlayInters
 void Update(const std::array<vr::TrackedDevicePose_t,vr::k_unMaxTrackedDeviceCount>& poses,const glm::mat4& head){
  auto now=GetTickCount64();DWORD foreground=0;GetWindowThreadProcessId(GetForegroundWindow(),&foreground);
  vr::VRControllerState_t states[2]{};vr::TrackedDeviceIndex_t ids[2]{};bool valid[2]{};
- for(int i=0;i<2;i++){ids[i]=systemVR->GetTrackedDeviceIndexForControllerRole(i?vr::TrackedControllerRole_RightHand:vr::TrackedControllerRole_LeftHand);valid[i]=ids[i]<poses.size()&&poses[ids[i]].bPoseIsValid&&systemVR->GetControllerState(ids[i],&states[i],sizeof(states[i]));}
+ for(int i=0;i<2;i++){ids[i]=systemVR->GetTrackedDeviceIndexForControllerRole(i?vr::TrackedControllerRole_RightHand:vr::TrackedControllerRole_LeftHand);valid[i]=ids[i]<poses.size()&&poses[ids[i]].bPoseIsValid&&ActionControllers::Read(ids[i],&states[i],sizeof(states[i]));}
  bool b=valid[1]&&(states[1].ulButtonPressed&vr::ButtonMaskFromId(vr::k_EButton_ApplicationMenu));
  int bAction=bGesture.Update(b,valid[1]&&foreground==GetCurrentProcessId()&&systemVR->IsInputAvailable(),now);
  if(bAction==1){if(ControllerBridge::menuOpen)Hide();else Show(head);}

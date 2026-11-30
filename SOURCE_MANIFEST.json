@@ -1,6 +1,6 @@
 {
-  "name": "Teardown VR source",
-  "version": "r7.34",
+  "name": "Teardown VR Source",
+  "version": "2.0.1",
   "files": [
     {
       "path": ".gitattributes",
@@ -23,19 +23,14 @@
       "sha256": "0f6b3b76f119736cfce6292b0d20577a68b2d0ca60a68a56647727da8b09569f"
     },
     {
-      "path": "README.md",
-      "bytes": 4731,
-      "sha256": "47e4c1673876286f99a9c848d4ba6f3786b3d7a3d65a1adeab3a32a993512bc6"
+      "path": "BUILDING.md",
+      "bytes": 4753,
+      "sha256": "e252c4398a1b31a47cdd1529ba6f6eb3a013b30229c8c2053b7b2460e1f05321"
     },
     {
-      "path": "THIRD_PARTY_NOTICES.md",
-      "bytes": 2121,
-      "sha256": "8844c5016bd4880de202d8ecab6e0302dae68f3989b8670b0cd26b8eb8c33486"
-    },
-    {
-      "path": "VALIDATION.md",
-      "bytes": 1623,
-      "sha256": "364fb6b51c646240916a069a8540f1e6ea1d1ffcbb15a5fb05575ff2c2daa961"
+      "path": "CHANGELOG.md",
+      "bytes": 2368,
+      "sha256": "32c4b082875fac9014807643faecae80c3ba56a1357fab61440cb11e2b1c24da"
     },
     {
       "path": "mods/sledge-vr-accessories/info.txt",
@@ -93,11 +88,6 @@
       "sha256": "b1ef37e18396d27647d5a3c89e95361a49fdf3fdfc3be808111957f8fa0eea1c"
     },
     {
-      "path": "mods/sledge-vr-hyve/models/Glock-18.vox",
-      "bytes": 26217,
-      "sha256": "6faafc195f1eb69931d1370f396eb7c35fddc95c451b720c532d6a73c728428f"
-    },
-    {
       "path": "mods/sledge-vr-hyve/models/flamethrower.vox",
       "bytes": 1804,
       "sha256": "cc3b54861b37fbb1a122b9460c7a65c21235807f88e5364837efef872434b9df"
@@ -106,6 +96,11 @@
       "path": "mods/sledge-vr-hyve/models/g36k.vox",
       "bytes": 29234,
       "sha256": "d66b66ce8da69fdaefdcf12e8a878c15c8e1059441c5a49e30a9e685fc8c49f3"
+    },
+    {
+      "path": "mods/sledge-vr-hyve/models/Glock-18.vox",
+      "bytes": 26217,
+      "sha256": "6faafc195f1eb69931d1370f396eb7c35fddc95c451b720c532d6a73c728428f"
     },
     {
       "path": "mods/sledge-vr-hyve/models/magnum.vox",
@@ -148,6 +143,16 @@
       "sha256": "339c8f9b94d257310406111d2ae723e489e5ccd25a06893d87a13fc891d01408"
     },
     {
+      "path": "package/CHANGELOG.md",
+      "bytes": 2368,
+      "sha256": "32c4b082875fac9014807643faecae80c3ba56a1357fab61440cb11e2b1c24da"
+    },
+    {
+      "path": "package/CONTROLS.md",
+      "bytes": 12506,
+      "sha256": "78eca159bb8f733b6e6183c13586f503f458a4862b29d31f71b39c7a70a0c153"
+    },
+    {
       "path": "package/Disable-VR.cmd",
       "bytes": 236,
       "sha256": "f1faf7453ec5fffb1a1bcc72d733afd22c0eae3a846d8fdf6086976031666ad5"
@@ -159,8 +164,28 @@
     },
     {
       "path": "package/Enable-VR.ps1",
-      "bytes": 3449,
-      "sha256": "6df6d3ffa98a97f2664acdbd9421fd22bc4112c9023b85c293e3760e3b7f11e2"
+      "bytes": 4515,
+      "sha256": "81458ad5415ab34be7a713a2337edf4c359f8f9738302ee67f93994c6ecec032"
+    },
+    {
+      "path": "package/input/actions.json",
+      "bytes": 3742,
+      "sha256": "ca1f141d49ed1cbd7391bc1d1581139d449d1970c340ba6d6fd40e034fff0b5f"
+    },
+    {
+      "path": "package/input/bindings_knuckles.json",
+      "bytes": 3219,
+      "sha256": "a7e1e3e32cf7fa661f156b6c23d311a3c2c3a9b9a0291c17de56cad52f99ba66"
+    },
+    {
+      "path": "package/input/bindings_oculus_touch.json",
+      "bytes": 3223,
+      "sha256": "20dd06feffc780398146f0bea88c1368a94393e225b588a953cd2972afdd37f7"
+    },
+    {
+      "path": "package/input/bindings_vive_controller.json",
+      "bytes": 2433,
+      "sha256": "477390727d55aff58fcc3666b758a62a6e88a3d821e5c7401ad17d9015166dca"
     },
     {
       "path": "package/Install-VR.cmd",
@@ -171,46 +196,6 @@
       "path": "package/Install-VR.ps1",
       "bytes": 2497,
       "sha256": "355e26ac4c70522c9fa6483818cd00c130690483495e1ca6e35fc0e5f89510fe"
-    },
-    {
-      "path": "package/Package.ps1",
-      "bytes": 6347,
-      "sha256": "c53ee9e774d08772acc4bd8ce7934169a02350c821d3dd91aa9443af079a0227"
-    },
-    {
-      "path": "package/Performance.bat",
-      "bytes": 221,
-      "sha256": "721df37d127a0499908ebd90380577dd7e7061e0d1d172e398561448ae8ae70f"
-    },
-    {
-      "path": "package/Performance.ps1",
-      "bytes": 4144,
-      "sha256": "de04fd14be7b396edd6c4872d28b715f4639a3728cd19454a5bac81447ea0419"
-    },
-    {
-      "path": "package/README.txt",
-      "bytes": 2968,
-      "sha256": "1d08f1630bf04a201423ffefba88776fc81e865aa29cfb5cf6a66e4460258628"
-    },
-    {
-      "path": "package/Resolve-VRBuild.ps1",
-      "bytes": 1016,
-      "sha256": "df47295523a226fb993c4c94b6d3da34c55f9797d77cbb992b99ff7d0929fbdc"
-    },
-    {
-      "path": "package/Run-VRAction.ps1",
-      "bytes": 570,
-      "sha256": "14543bca4f3b21a3e6c798bfbed061baf79c2a50c392c0a099bc07eb132ffcfe"
-    },
-    {
-      "path": "package/Uninstall-VR.cmd",
-      "bytes": 222,
-      "sha256": "10c975914436e73a0e8a61a31436f4e73a008f45bc1fbe484760cb600b3d0757"
-    },
-    {
-      "path": "package/Uninstall-VR.ps1",
-      "bytes": 2806,
-      "sha256": "a889beccb79ab581174d9ded5a3ba6820b99087f2dbd0e45615b0de1c5d1cfbf"
     },
     {
       "path": "package/licenses/Detours.txt",
@@ -233,9 +218,59 @@
       "sha256": "f56ff606104d4ef18e617921a75c73ad73b5a1a1d70c69590c29de16919e04ad"
     },
     {
+      "path": "package/Package.ps1",
+      "bytes": 6347,
+      "sha256": "c53ee9e774d08772acc4bd8ce7934169a02350c821d3dd91aa9443af079a0227"
+    },
+    {
       "path": "package/patches/game-scripts.json",
       "bytes": 7084,
       "sha256": "e725cfbbd6187a0d80b77687a5aba1ce62d437a670d885048e317e6c6933c450"
+    },
+    {
+      "path": "package/Performance.bat",
+      "bytes": 221,
+      "sha256": "721df37d127a0499908ebd90380577dd7e7061e0d1d172e398561448ae8ae70f"
+    },
+    {
+      "path": "package/Performance.ps1",
+      "bytes": 4144,
+      "sha256": "de04fd14be7b396edd6c4872d28b715f4639a3728cd19454a5bac81447ea0419"
+    },
+    {
+      "path": "package/README.txt",
+      "bytes": 4624,
+      "sha256": "2305e21abe9b71c0bed1a8840b82a04d7b76a1be9125eda849198089058347e4"
+    },
+    {
+      "path": "package/Resolve-VRBuild.ps1",
+      "bytes": 1016,
+      "sha256": "df47295523a226fb993c4c94b6d3da34c55f9797d77cbb992b99ff7d0929fbdc"
+    },
+    {
+      "path": "package/Run-VRAction.ps1",
+      "bytes": 570,
+      "sha256": "14543bca4f3b21a3e6c798bfbed061baf79c2a50c392c0a099bc07eb132ffcfe"
+    },
+    {
+      "path": "package/Startup-Helpers.ps1",
+      "bytes": 1784,
+      "sha256": "97d3460850847b39df141ace682f8d10f4c8f111c9c7260a57d530b4490e0b15"
+    },
+    {
+      "path": "package/Uninstall-VR.cmd",
+      "bytes": 222,
+      "sha256": "10c975914436e73a0e8a61a31436f4e73a008f45bc1fbe484760cb600b3d0757"
+    },
+    {
+      "path": "package/Uninstall-VR.ps1",
+      "bytes": 2806,
+      "sha256": "a889beccb79ab581174d9ded5a3ba6820b99087f2dbd0e45615b0de1c5d1cfbf"
+    },
+    {
+      "path": "README.md",
+      "bytes": 25391,
+      "sha256": "35054a27a2d9081c5890a83c504d3ac36f854e84582173b0cd0c62e42071108f"
     },
     {
       "path": "src/compat/26320217/accessories.h",
@@ -244,8 +279,8 @@
     },
     {
       "path": "src/compat/26320217/attach.cpp",
-      "bytes": 5796,
-      "sha256": "af0819470bd9eb9c8d7492a1093510e7768ad298e857567ea00582325bad9f7b"
+      "bytes": 8588,
+      "sha256": "5a757e318034d612a691aceb87aaa7064feaaa84d43425bc890482c2750054a4"
     },
     {
       "path": "src/compat/26320217/avatar_pose.h",
@@ -264,8 +299,8 @@
     },
     {
       "path": "src/compat/26320217/controller_bridge.h",
-      "bytes": 31158,
-      "sha256": "0f64f4d6c34c7110675970c4cfef3fe381796cab7b9cd8cf7e973a2c87f12300"
+      "bytes": 30783,
+      "sha256": "b10691a01708398cdee44e7cf45ed5bfc36288b1b28dc777b62b0ece18be9ad5"
     },
     {
       "path": "src/compat/26320217/controller_math.h",
@@ -284,8 +319,8 @@
     },
     {
       "path": "src/compat/26320217/game_pointer.h",
-      "bytes": 8985,
-      "sha256": "b870b3cac0788a1cd60906241455c4d2393b3f6bc8c1260683d6932fbbcda479"
+      "bytes": 8908,
+      "sha256": "0dff50684cd0296687f1f189eebd66d2fcff5a78611a491e00fef6a4f9875d31"
     },
     {
       "path": "src/compat/26320217/grab_math.h",
@@ -329,8 +364,8 @@
     },
     {
       "path": "src/compat/26320217/renderer_bridge.cpp",
-      "bytes": 21413,
-      "sha256": "551397febd17db1f0cec3c17d95c10fd7f6f31ea9a960070dcc0e71611e49108"
+      "bytes": 21465,
+      "sha256": "d559c18bafe71478bbd6bf80aa6922fe4b36d10bd2ec1607d8555b76374b2b81"
     },
     {
       "path": "src/compat/26320217/stereo_camera.h",
@@ -354,8 +389,8 @@
     },
     {
       "path": "src/compat/26320217/vr_menu.h",
-      "bytes": 17591,
-      "sha256": "dbfbc140703ccec389e473aa6a95bfa649abf06cde61fc01b66f439e49ee094c"
+      "bytes": 17457,
+      "sha256": "659292de5d3e44adb180759339a9960167714a9109ee608c17382d54f49967e0"
     },
     {
       "path": "src/compat/26320217/world_contact.h",
@@ -369,8 +404,8 @@
     },
     {
       "path": "src/compat/legacy21/attach.cpp",
-      "bytes": 5796,
-      "sha256": "af0819470bd9eb9c8d7492a1093510e7768ad298e857567ea00582325bad9f7b"
+      "bytes": 8588,
+      "sha256": "5a757e318034d612a691aceb87aaa7064feaaa84d43425bc890482c2750054a4"
     },
     {
       "path": "src/compat/legacy21/avatar_pose.h",
@@ -384,8 +419,8 @@
     },
     {
       "path": "src/compat/legacy21/controller_bridge.h",
-      "bytes": 31003,
-      "sha256": "c280098f050ac726e5bc1bec867965a5816669a21858391d117b6c2182381f88"
+      "bytes": 30628,
+      "sha256": "60404d218ba4e633cba76788d25dbba2e47316fc8a2a77f22d74a2bc22f59727"
     },
     {
       "path": "src/compat/legacy21/controller_math.h",
@@ -404,8 +439,8 @@
     },
     {
       "path": "src/compat/legacy21/game_pointer.h",
-      "bytes": 8985,
-      "sha256": "b870b3cac0788a1cd60906241455c4d2393b3f6bc8c1260683d6932fbbcda479"
+      "bytes": 8908,
+      "sha256": "0dff50684cd0296687f1f189eebd66d2fcff5a78611a491e00fef6a4f9875d31"
     },
     {
       "path": "src/compat/legacy21/grab_math.h",
@@ -449,8 +484,8 @@
     },
     {
       "path": "src/compat/legacy21/renderer_bridge.cpp",
-      "bytes": 21420,
-      "sha256": "ae7278f6b4779f700b0e6cc2d1784f27147f63c41ac405be39d98479dd1adcf1"
+      "bytes": 21363,
+      "sha256": "1514c4205ad5ed2c31bf8fbebcf4174fa83e9cda59b9e3377a49ea737bac6dfd"
     },
     {
       "path": "src/compat/legacy21/stereo_camera.h",
@@ -474,8 +509,8 @@
     },
     {
       "path": "src/compat/legacy21/vr_menu.h",
-      "bytes": 14913,
-      "sha256": "d80be42ec0bd31556ce4581e9e5c69d18157c970178cd9c7724e6276a3fe561c"
+      "bytes": 14792,
+      "sha256": "a4531e2552b89d5869f4711d1f75fed175a8c4e653d7b974f6a4308e46241380"
     },
     {
       "path": "src/compat/legacy21/world_contact.h",
@@ -489,8 +524,8 @@
     },
     {
       "path": "src/current/attach.cpp",
-      "bytes": 5796,
-      "sha256": "af0819470bd9eb9c8d7492a1093510e7768ad298e857567ea00582325bad9f7b"
+      "bytes": 8588,
+      "sha256": "5a757e318034d612a691aceb87aaa7064feaaa84d43425bc890482c2750054a4"
     },
     {
       "path": "src/current/avatar_pose.h",
@@ -509,8 +544,8 @@
     },
     {
       "path": "src/current/controller_bridge.h",
-      "bytes": 31390,
-      "sha256": "ca24521699d06ff42e58837870f6b71881a3b6c8bfb7c963554735abc8793c9c"
+      "bytes": 31015,
+      "sha256": "b7875b22a772299078cb638c0485408c7b856271317d4d1550e1e6cf22c4c1a2"
     },
     {
       "path": "src/current/controller_math.h",
@@ -529,8 +564,8 @@
     },
     {
       "path": "src/current/game_pointer.h",
-      "bytes": 8985,
-      "sha256": "b870b3cac0788a1cd60906241455c4d2393b3f6bc8c1260683d6932fbbcda479"
+      "bytes": 8908,
+      "sha256": "0dff50684cd0296687f1f189eebd66d2fcff5a78611a491e00fef6a4f9875d31"
     },
     {
       "path": "src/current/grab_math.h",
@@ -574,8 +609,8 @@
     },
     {
       "path": "src/current/renderer_bridge.cpp",
-      "bytes": 21620,
-      "sha256": "2a63f8b48d2ad737b626e9a490caede2f20e5143df1c883bc9b7b724e3a527ea"
+      "bytes": 21664,
+      "sha256": "ca6fd714d3f55a5871ddf9ef20eefed6d8e7b86378270894f80bcd9d95f6e87e"
     },
     {
       "path": "src/current/snapshot_cache.h",
@@ -609,13 +644,23 @@
     },
     {
       "path": "src/current/vr_menu.h",
-      "bytes": 17591,
-      "sha256": "dbfbc140703ccec389e473aa6a95bfa649abf06cde61fc01b66f439e49ee094c"
+      "bytes": 17457,
+      "sha256": "659292de5d3e44adb180759339a9960167714a9109ee608c17382d54f49967e0"
     },
     {
       "path": "src/current/world_contact.h",
       "bytes": 12465,
       "sha256": "0f4af31be7d5af45bcffdeea11a073021765d86ae9b34afae817de0fd6f3a785"
+    },
+    {
+      "path": "src/shared/controller_actions.h",
+      "bytes": 7076,
+      "sha256": "ec07097f4660a9636623094cc41b88b7fa584e640fbf4ceb495423fd14fb5814"
+    },
+    {
+      "path": "src/shared/controller_layout.h",
+      "bytes": 1856,
+      "sha256": "d7f86d1be6815d787af4e5db25ad1fa02f3088e1ff46ab73f0d8adb29987874b"
     },
     {
       "path": "tests/assist_tests.cpp",
@@ -631,6 +676,16 @@
       "path": "tests/companion_tests.py",
       "bytes": 12011,
       "sha256": "d9c2f2cf10b9de3857cae142c83fde41ae4a14f7673df82f86b7291121ba506e"
+    },
+    {
+      "path": "tests/controller_bindings_tests.py",
+      "bytes": 2235,
+      "sha256": "bc1f6a6fe81f0173a2659c7c354bcd2fc4f708080e6e4267cf42c79840e84175"
+    },
+    {
+      "path": "tests/controller_layout_tests.cpp",
+      "bytes": 4410,
+      "sha256": "0c1f94f293b3e185fcec43df99768ef6ed53a1948180590c02bdeeda3278186f"
     },
     {
       "path": "tests/hyve_tests.py",
@@ -661,6 +716,11 @@
       "path": "tests/requirements.txt",
       "bytes": 10,
       "sha256": "c355c313ec4744320b1e0d22e7e70465d899a48e8c62293578ddff95d0672c6b"
+    },
+    {
+      "path": "tests/startup_tests.ps1",
+      "bytes": 3820,
+      "sha256": "e8655efec49c32c65ade2782e08b939525c30020d62b7d9b64a98a44e4fd06e4"
     },
     {
       "path": "tests/stereo_tests.cpp",
@@ -748,11 +808,6 @@
       "sha256": "18f86c93d2c2d8feb46ddfb500027ce959a542b824c1d70cf7671227b8c70176"
     },
     {
-      "path": "third_party/glew/LICENSE.txt",
-      "bytes": 3797,
-      "sha256": "8991cd11befec7c6a63662700f03c0cc42e864b6e77c7e70b80297c951a7f0ff"
-    },
-    {
       "path": "third_party/glew/include/GL/eglew.h",
       "bytes": 128018,
       "sha256": "1bfcab3e2c51ce7cd5d1bc4fd1ee752606ad8fc897f0ad59d18b62ef05d5f1a5"
@@ -773,14 +828,14 @@
       "sha256": "f9cca214f4d1937068d42de9be921b37a6d86e90c090b8a1b9649231be053c8d"
     },
     {
+      "path": "third_party/glew/LICENSE.txt",
+      "bytes": 3797,
+      "sha256": "8991cd11befec7c6a63662700f03c0cc42e864b6e77c7e70b80297c951a7f0ff"
+    },
+    {
       "path": "third_party/glew/src/glew.c",
       "bytes": 1378805,
       "sha256": "0c46bbfd13a4a05a25942ea18ac46c303311d4160e2360eba8937104061bf791"
-    },
-    {
-      "path": "third_party/glm/LICENSE.txt",
-      "bytes": 2865,
-      "sha256": "62d2d642c7d054d4fb4c9b42faad617d6c88fcd91e317f8035aa9f277cc159c3"
     },
     {
       "path": "third_party/glm/glm/common.hpp",
@@ -1096,11 +1151,6 @@
       "path": "third_party/glm/glm/exponential.hpp",
       "bytes": 5615,
       "sha256": "124955d8e89ab7e30fd51561f20a09848348d80d77044057aca07774fa06719b"
-    },
-    {
-      "path": "third_party/glm/glm/ext.hpp",
-      "bytes": 8592,
-      "sha256": "cc3f951e3dce4bc80616dd8ef68dd2ef781cfca58fcb7140db2b9a1280912184"
     },
     {
       "path": "third_party/glm/glm/ext/matrix_clip_space.hpp",
@@ -1946,6 +1996,11 @@
       "path": "third_party/glm/glm/ext/vector_ulp.inl",
       "bytes": 2194,
       "sha256": "ef94fdd6f02b59a6203fd6bbfaa5d09b84884ad925e4093df1ff6d40e18b7d92"
+    },
+    {
+      "path": "third_party/glm/glm/ext.hpp",
+      "bytes": 8592,
+      "sha256": "cc3f951e3dce4bc80616dd8ef68dd2ef781cfca58fcb7140db2b9a1280912184"
     },
     {
       "path": "third_party/glm/glm/fwd.hpp",
@@ -2913,9 +2968,9 @@
       "sha256": "5c461ca06d43006ab7d236be00e25bad24614fe4cdfbc76d10f7d8c1e73900b8"
     },
     {
-      "path": "third_party/openvr/LICENSE.txt",
-      "bytes": 1488,
-      "sha256": "f56ff606104d4ef18e617921a75c73ad73b5a1a1d70c69590c29de16919e04ad"
+      "path": "third_party/glm/LICENSE.txt",
+      "bytes": 2865,
+      "sha256": "62d2d642c7d054d4fb4c9b42faad617d6c88fcd91e317f8035aa9f277cc159c3"
     },
     {
       "path": "third_party/openvr/bin/win64/openvr_api.dll",
@@ -2933,9 +2988,24 @@
       "sha256": "daafdf273ed1a81908b880b945236e1f131f7bac0838b4f1c5beb3939f51f44d"
     },
     {
+      "path": "third_party/openvr/LICENSE.txt",
+      "bytes": 1488,
+      "sha256": "f56ff606104d4ef18e617921a75c73ad73b5a1a1d70c69590c29de16919e04ad"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 2121,
+      "sha256": "8844c5016bd4880de202d8ecab6e0302dae68f3989b8670b0cd26b8eb8c33486"
+    },
+    {
       "path": "tools/build.py",
-      "bytes": 8203,
-      "sha256": "4f10e88f642dbf886a71c47bc261a7b471520e5540908498bdafb8bdbfbc5283"
+      "bytes": 8511,
+      "sha256": "02d0acbf746d1aacf9d74286df42463d4d315f32dc29c9a5f0fb585d96bc988c"
+    },
+    {
+      "path": "VALIDATION.md",
+      "bytes": 4116,
+      "sha256": "4a02bc04fd078d903bf7da1373caa54a2cd0db2e3fbb6ad894ee6462c8f28399"
     }
   ]
 }

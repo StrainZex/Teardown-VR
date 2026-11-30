@@ -12,6 +12,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = "2.0.1"
 BUILDS = {
     "current": "src/current",
     "teardown-26320217": "src/compat/26320217",
@@ -82,7 +83,7 @@ def native(build, objects):
 
 
 def tests(objects, opengl):
-    programs = ["stereo_tests", "physics_tests", "pose_cache_tests", "assist_tests"]
+    programs = ["stereo_tests", "physics_tests", "pose_cache_tests", "assist_tests", "controller_layout_tests"]
     if opengl:
         programs.append("inline_hud_tests")
     includes = ["/Isrc/current"] + ["/I" + p for p in INCLUDES]
@@ -96,11 +97,14 @@ def tests(objects, opengl):
         shutil.copyfile("third_party/openvr/bin/win64/openvr_api.dll", "build/tests/openvr_api.dll")
         output = run([f"build/tests/{name}.exe"], f"build/tests/{name}-run.log")
         print(output.strip().splitlines()[-1], flush=True)
-    for name in ["companion_tests", "hyve_tests", "tablet_asset_tests"]:
+    for name in ["companion_tests", "hyve_tests", "tablet_asset_tests", "controller_bindings_tests"]:
         output = run([sys.executable, f"tests/{name}.py"], f"build/tests/{name}.log")
         print(output.strip().splitlines()[-1], flush=True)
     output = run(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
                   "-File", "tests/performance_tests.ps1"], "build/tests/performance_tests.log")
+    print(output.strip().splitlines()[-1], flush=True)
+    output = run(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
+                  "-File", "tests/startup_tests.ps1"], "build/tests/startup_tests.log")
     print(output.strip().splitlines()[-1], flush=True)
     print("Offline tests passed. A fresh headset session is still required for runtime validation.")
 
@@ -129,9 +133,9 @@ def package():
             out.write_bytes(data)
             entries.append({"path": relative, "bytes": len(data),
                             "sha256": hashlib.sha256(data).hexdigest()})
-        manifest = {"name": "Teardown VR", "version": "r7.34", "files": entries}
+        manifest = {"name": "Teardown VR", "version": VERSION, "files": entries}
         (staging / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-        archive = Path("dist/Teardown VR.zip")
+        archive = Path(f"dist/Teardown.VR.{VERSION}.zip")
         with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
             for path in sorted(staging.rglob("*")):
                 if path.is_file():
